@@ -194,7 +194,7 @@ h1 { font-size: 36px; line-height: 1.08; font-weight: 700; white-space: pre-line
 .layout-action { min-height: 29px; padding: 5px 8px; border: 1px solid var(--line); background: var(--control); font-size: 11px; }
 .layout-action.icon { width: 29px; }
 .layout-action.icon svg { width: 15px; height: 15px; }
-.layout-settings-popover { position: absolute; z-index: 8; top: 62px; left: 14px; right: 14px; max-height: min(250px, calc(100% - 130px)); overflow: auto; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); box-shadow: 0 3px 12px #24313b18; }
+.layout-settings-popover { position: absolute; z-index: 31; top: 62px; left: 14px; right: 14px; max-height: min(250px, calc(100% - 130px)); overflow: auto; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); box-shadow: 0 3px 12px #24313b18; }
 .layout-settings-popover .layout-controls, .layout-settings-popover .insert-controls { position: static; width: 100%; max-height: none; overflow: visible; border: 0; border-radius: 0; box-shadow: none; }
 .layout-settings-popover .layout-controls h2 { display: none; }
 .insert-controls { position: absolute; z-index: 7; top: calc(50% + 158px); left: 14px; width: min(860px, calc(100% - 28px)); display: flex; flex-direction: column; gap: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); box-shadow: 0 3px 12px #24313b18; }
