@@ -97,8 +97,8 @@ header {
 header > button:first-child, header > .brand, header > .divider { display: none; }
 .status { display: none; }
 .grow { flex: 1; }
-.search { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; width: 245px; border-radius: 7px; padding: 0 8px; background: var(--control); color: var(--muted); }
-.search input { width: 100%; padding: 8px 4px; background: transparent; font-size: 11px; }
+.search { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; width: 330px; border-radius: 7px; padding: 0 10px; background: var(--control); color: var(--muted); }
+.search input { width: 100%; padding: 10px 6px; background: transparent; font-size: 12px; }
 .border { font-size: 11px; background: var(--control); padding: 8px 10px; }
 .saved { display: flex; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; }
 .avatar { width: 29px; height: 29px; border-radius: 50%; background: var(--selected); }
@@ -310,7 +310,7 @@ details p { padding-top: 10px; color: var(--muted); }
   .pages > .tabs { left: calc(50% - 26px); }
   header { gap: 5px; padding: 0 10px; }
   .brand { font-size: 18px; margin: 0 5px; }
-  .search { width: 140px; }
+  .search { width: clamp(190px, 19vw, 260px); }
   .saved { display: none; }
   .status { font-size: 10px; }
   footer { gap: 3px; }
