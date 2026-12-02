@@ -219,8 +219,9 @@ h1 { font-size: 36px; line-height: 1.08; font-weight: 700; white-space: pre-line
 .minimap div { width: 45%; height: 100%; margin: auto; border: 1px solid #a5b5bf; background: #cfdae1; }
 footer { position: absolute; z-index: 4; bottom: 6px; left: 6px; right: 6px; height: 44px; min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); box-shadow: 0 2px 6px #24313b0a; }
 .zoom-controls { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.display-controls { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.display-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .display-controls label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; font-size: 11px; }
+.display-controls label:last-of-type { margin-right: -4px; }
 .display-controls input[type=checkbox] { appearance: none; width: 26px; height: 15px; margin: 0; padding: 0; border-radius: 20px; background: #c7cdd0; position: relative; cursor: pointer; }
 .display-controls input[type=checkbox]:checked { background: #667278; }
 .display-controls input[type=checkbox]::after { content: ''; position: absolute; width: 11px; height: 11px; left: 2px; top: 1px; border-radius: 50%; background: white; transition: transform .15s ease; }
