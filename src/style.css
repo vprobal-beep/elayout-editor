@@ -97,7 +97,7 @@ header {
 header > button:first-child, header > .brand, header > .divider { display: none; }
 .status { display: none; }
 .grow { flex: 1; }
-.search { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; width: 330px; border-radius: 7px; padding: 0 10px; background: var(--control); color: var(--muted); }
+.search { position: relative; flex: none; display: flex; align-items: center; width: 330px; border-radius: 7px; padding: 0 10px; background: var(--control); color: var(--muted); }
 .search input { width: 100%; padding: 10px 6px; background: transparent; font-size: 12px; }
 .border { font-size: 11px; background: var(--control); padding: 8px 10px; }
 .saved { display: flex; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; }
