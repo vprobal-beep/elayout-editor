@@ -237,6 +237,7 @@ footer { position: absolute; z-index: 4; bottom: 6px; left: 6px; right: 6px; hei
 .preflight-indicator { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 6px; border-radius: 6px; white-space: nowrap; font-size: 13px; cursor: pointer; }
 .preflight-indicator:hover, .preflight-indicator[aria-expanded="true"] { background: var(--control); }
 .preflight-indicator svg { width: 16px; height: 16px; stroke-width: 2.3; }
+.preflight-indicator .preflight-settings-icon { width: 15px; height: 15px; stroke: var(--muted); stroke-width: 1.8; }
 .preflight-indicator .preflight-ok { stroke: #24834c; }
 .preflight-indicator .preflight-warning { stroke: #d8890b; }
 .preflight-indicator .preflight-info { stroke: #2168b8; }
