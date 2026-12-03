@@ -234,7 +234,7 @@ footer { position: absolute; z-index: 4; bottom: 6px; left: 6px; right: 6px; hei
 .display-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .display-controls label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; font-size: 11px; }
 .display-controls label:last-of-type { margin-right: -4px; }
-.preflight-indicator { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11px; }
+.preflight-indicator { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; }
 .preflight-indicator svg { width: 16px; height: 16px; stroke: #24834c; stroke-width: 2.3; }
 .display-controls input[type=checkbox] { appearance: none; width: 26px; height: 15px; margin: 0; padding: 0; border-radius: 20px; background: #c7cdd0; position: relative; cursor: pointer; }
 .display-controls input[type=checkbox]:checked { background: #667278; }
