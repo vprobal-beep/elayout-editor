@@ -108,6 +108,7 @@ header > button:first-child, header > .brand, header > .divider { display: none;
 .floating-search .search-end-icon { flex: none; color: var(--muted); }
 .app.search-open .floating-tabs { visibility: hidden; pointer-events: none; }
 .border { font-size: 11px; background: var(--control); padding: 8px 10px; }
+.save-layout-button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 126px; box-sizing: border-box; white-space: nowrap; }
 .saved { display: flex; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; }
 .avatar { width: 29px; height: 29px; border-radius: 50%; background: var(--selected); }
 .tabs { display: flex; gap: 3px; background: var(--track); padding: 4px; border-radius: 9px; }
