@@ -329,8 +329,8 @@ details p { padding-top: 10px; color: var(--muted); }
 }
 .app.pages-collapsed { --canvas-center-offset: -124px; grid-template-columns: 72px minmax(0,1fr) 320px; }
 .pages-collapsed .pages .panel-title { min-height: 44px; }
-.pages-collapsed .pages .panel-title::before,
-.pages-collapsed .pages .panel-title > button[aria-label="Add page"] { display: none; }
+.pages-collapsed .pages .panel-title::before { display: none; }
+.pages-collapsed .pages .panel-title > button[aria-label="Add page"] { display: flex; margin: 0 auto; }
 .pages-collapsed .pages-collapse-toggle { top: 68px; left: 60px; }
 .pages-collapsed .page-row { padding: 6px 8px; justify-content: center; }
 .pages-collapsed .page-select { flex: none; width: 48px; justify-content: center; }
