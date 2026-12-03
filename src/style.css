@@ -143,6 +143,9 @@ header > button:first-child, header > .brand, header > .divider { display: none;
 .pages > .tabs .layout-tab-settings[aria-expanded=true] { background: var(--selected); color: inherit; }
 .panel-title { display: flex; align-items: center; padding: 11px 15px; font-size: 11px; font-weight: 500; border-bottom: 1px solid var(--line); }
 .page-list { overflow: auto; padding: 8px 0; scrollbar-width: thin; }
+.pages-collapse-toggle { position: absolute; z-index: 10; top: 112px; left: 188px; display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--muted); box-shadow: 0 2px 6px #24313b18; cursor: pointer; }
+.pages-collapse-toggle svg { width: 15px; height: 15px; }
+.pages-collapse-toggle:hover { background: var(--control); color: inherit; }
 .page-row { position: relative; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 12px; }
 .selected { background: var(--selected); }
 .page-row.selected:before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #656e73; }
@@ -322,6 +325,19 @@ details p { padding-top: 10px; color: var(--muted); }
   .status { font-size: 10px; }
   footer { gap: 3px; }
   footer input { width: 45px; }
+}
+.app.pages-collapsed { --canvas-center-offset: -124px; grid-template-columns: 72px minmax(0,1fr) 320px; }
+.pages-collapsed .pages .panel-title { min-height: 44px; }
+.pages-collapsed .pages .panel-title::before,
+.pages-collapsed .pages .panel-title > button[aria-label="Add page"] { display: none; }
+.pages-collapsed .pages-collapse-toggle { top: 68px; left: 60px; }
+.pages-collapsed .page-row { padding: 6px 8px; justify-content: center; }
+.pages-collapsed .page-select { flex: none; width: 48px; justify-content: center; }
+.pages-collapsed .page-select > span:last-child,
+.pages-collapsed .page-row > svg,
+.pages-collapsed .page-row > button:last-child { display: none; }
+@media (max-width: 1350px) {
+  .app.pages-collapsed { --canvas-center-offset: -114px; grid-template-columns: 72px minmax(0,1fr) 300px; }
 }
 .pages .panel-title{min-height:44px;height:44px;padding:6px 8px;display:flex;align-items:center;font-size:0}
 .pages .panel-title::before{content:"Page 1 of 12    ‹   ›";display:flex;align-items:center;justify-content:center;width:100%;height:32px;border:1px solid var(--border,#d8dee6);border-radius:9px;background:var(--panel,#f7f8fa);color:var(--text,#25313d);font-size:12px;font-weight:500;letter-spacing:.01em;white-space:pre;box-sizing:border-box}
