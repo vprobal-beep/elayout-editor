@@ -383,7 +383,7 @@ details p { padding-top: 10px; color: var(--muted); }
 .status{color:#2f8f5b!important}.status:first-letter{color:#2f8f5b}
 .project-status-control{height:34px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--control);font-size:13px;color:var(--text,#25313d);gap:5px}.project-status-control .checked-dot,.project-status-control .checked-label{color:#2f9b61}.project-status-control .checked-dot{font-size:10px}.project-chevron{width:8px;height:8px;margin-left:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);color:var(--muted)}
 .properties-box>.tabs{background:transparent;border:0;padding:0;margin:0 7px 13px}
-.properties-box>.tabs button:first-child{padding:0;background:transparent;box-shadow:none;font-size:13px;font-weight:700;color:var(--muted);pointer-events:none;justify-content:flex-start}
+.properties-box>.tabs button:first-child{padding:0;background:transparent;box-shadow:none;font-size:13px;font-weight:600;color:#30383d;pointer-events:none;justify-content:flex-start}
 .page-title-settings{width:30px;height:30px;margin-left:7px;padding:0;border:0;border-radius:50%;background:transparent;font-size:22px;line-height:1;color:var(--muted)}
 .page-title-settings:hover{background:var(--control);color:inherit}
 .page-title-settings,.pages-settings{display:none!important}
@@ -427,9 +427,6 @@ details p { padding-top: 10px; color: var(--muted); }
 .frames-tree-title strong{font-size:13px;font-weight:600}
 .frames-tree-title button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
 .frames-tree-title button svg{width:15px;height:15px}
-.frames-tree-search{display:flex;align-items:center;gap:8px;height:30px;margin:0 5px 11px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:var(--control);color:var(--muted)}
-.frames-tree-search svg{width:14px;height:14px}
-.frames-tree-search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;font-size:11px}
 .frames-tree-list{margin:0 4px 8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .tree-row{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 7px}
 .tree-row>svg{width:15px;height:15px;color:#59636a}
