@@ -419,6 +419,6 @@ details p { padding-top: 10px; color: var(--muted); }
 .text-properties .text-row{display:flex;align-items:center;justify-content:space-between;margin:6px 0}.text-properties .text-row h3{margin:0;padding:0;border:0;font-size:12px;font-weight:500;color:var(--muted)}.text-properties .text-row label{display:contents}.text-properties .check{font-size:12px!important;font-weight:500!important}.text-properties .check input{width:17px;height:17px;border:1px solid #1d252c;background:#1d252c;accent-color:#1d252c;border-radius:3px}.text-properties .check input:not(:checked){background:#fff}
 .text-properties .text-row{display:grid;grid-template-columns:1fr 120px;gap:8px}.text-properties .text-row label{display:block;width:120px}.text-properties .text-row input{width:120px}.text-properties .text-row h3{font-size:12px;line-height:32px}
 
-.inspector{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;min-height:0;padding:0;overflow:hidden;border:0;border-radius:0;background:transparent}
+.inspector{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,0.6fr);gap:8px;min-height:0;padding:0;overflow:hidden;border:0;border-radius:0;background:transparent}
 .properties-box,.frames-box{min-height:0;padding:7px;overflow:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .frames-box .frame-tabs{margin:0 0 10px}
