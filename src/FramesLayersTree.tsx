@@ -23,7 +23,16 @@ export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved
   const [activeGroup,setActiveGroup]=useState('Content');
   const search=query.trim().toLowerCase();
   const frameEntries=frames.map((frame,index)=>({frame,index}));
-  const groupEntries=(group:string)=>frameEntries.filter(({frame})=>groupFor(frame.name)===group);
+  const groupEntries=(group:string)=>{
+    const entries=frameEntries.filter(({frame})=>groupFor(frame.name)===group);
+    if(group!=='Content')return entries;
+    const order=['Background image','Rectangle 16','Image 32','Line 7'];
+    return entries.sort((a,b)=>{
+      const aOrder=order.indexOf(a.frame.name);
+      const bOrder=order.indexOf(b.frame.name);
+      return (aOrder<0?order.length:aOrder)-(bOrder<0?order.length:bOrder);
+    });
+  };
   const patchEntries=(indices:number[],patch:Partial<FrameItem>)=>{
     setFrames(current=>current.map((item,index)=>indices.includes(index)?{...item,...patch}:item));
     setSaved(false);
