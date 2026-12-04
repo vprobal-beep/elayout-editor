@@ -1,5 +1,5 @@
 import {useState, type Dispatch, type SetStateAction} from 'react';
-import {ChevronDown, ChevronRight, Eye, EyeOff, FileText, Image, Lock, Minus, PanelBottom, PanelTop, Plus, Square, Type, Unlock, Layers3} from 'lucide-react';
+import {ChevronDown, ChevronRight, Eye, EyeOff, Lock, Plus, Unlock} from 'lucide-react';
 
 export type FrameItem = {name:string;visible:boolean;locked:boolean;opacity:number};
 
@@ -54,28 +54,25 @@ export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved
     </span>;
   };
   const groups=['Header','Content','Footer'];
-  const groupIcons={Header:PanelTop,Content:Layers3,Footer:PanelBottom};
   return <div className="frames-tree">
     <div className="frames-tree-title"><strong>Frames &amp; Layers</strong><button type="button" aria-label="Add frame" title="Add frame" onClick={addFrame}><Plus/></button></div>
     <div className="frames-tree-list">
       <div className="tree-row tree-page">
         <button type="button" className="tree-disclosure" aria-label={`${expanded.Page?'Collapse':'Expand'} Page`} onClick={()=>toggle('Page')}>{expanded.Page?<ChevronDown/>:<ChevronRight/>}</button>
-        <FileText aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setActiveGroup('Page');setSelected(-1)}}>Page</button>
+        <button type="button" className="tree-name" onClick={()=>{setActiveGroup('Page');setSelected(-1)}}>Page</button>
         {controls(frameEntries.map(({index})=>index),'Page')}
       </div>
       {expanded.Page&&groups.map(group=>{
         const entries=groupEntries(group);
-        const GroupIcon=groupIcons[group as keyof typeof groupIcons];
         return <div className="tree-group" key={group}>
           <div className={`tree-row tree-section ${activeGroup===group&&selected===-1?'active':''}`}>
             <button type="button" className="tree-disclosure" aria-label={`${expanded[group]?'Collapse':'Expand'} ${group}`} onClick={()=>toggle(group)}>{expanded[group]?<ChevronDown/>:<ChevronRight/>}</button>
-            <GroupIcon aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setActiveGroup(group);setSelected(-1);toggle(group)}}>{group}</button>
+            <button type="button" className="tree-name" onClick={()=>{setActiveGroup(group);setSelected(-1);toggle(group)}}>{group}</button>
             {controls(entries.map(({index})=>index),group)}
           </div>
           {expanded[group]&&entries.map(({frame,index})=>{
-            const Icon=/image/i.test(frame.name)?Image:/rectangle/i.test(frame.name)?Square:/line/i.test(frame.name)?Minus:Type;
             return <div className={`tree-row tree-frame ${selected===index?'active':''}`} key={`${frame.name}-${index}`}>
-              <Icon aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setSelected(index);setActiveGroup(group);(document.querySelector('.properties-box') as HTMLElement|null)?.scrollTo({top:0})}}>{frame.name}</button>
+              <button type="button" className="tree-name" onClick={()=>{setSelected(index);setActiveGroup(group);(document.querySelector('.properties-box') as HTMLElement|null)?.scrollTo({top:0})}}>{frame.name}</button>
               {controls([index],frame.name)}
             </div>;
           })}
