@@ -5,21 +5,28 @@ type Entry={time:string;title:string;detail:string;by:string};
 type Group={label:string;date:string;entries:Entry[]};
 
 const changes:Group[]=[
-  {label:'Today',date:'4 Dec 2026',entries:[]},
-  {label:'This Week',date:'30 Nov – 4 Dec 2026',entries:[
-    {time:'03/12/2026 · 18:33:54',title:'#1720 Layout changed',detail:'1 × frame changed · The story is here',by:'superadmin'},
-    {time:'03/12/2026 · 17:18:05',title:'#1719 Preflight warnings acknowledged',detail:'Preflight warnings acknowledged.',by:'superadmin'},
-    {time:'03/12/2026 · 17:18:05',title:'#1718 Published edition',detail:'Print PDF · with print marks · PDF/X-4 · PSO Coated v3 (FOGRA51) · edition 3',by:'superadmin'},
-    {time:'03/12/2026 · 17:16:29',title:'#1717 Preflight warnings acknowledged',detail:'Preflight warnings acknowledged.',by:'superadmin'},
-    {time:'03/12/2026 · 17:16:29',title:'#1716 Published edition',detail:'PNG · 300 dpi · for print · edition 2',by:'superadmin'},
-    {time:'03/12/2026 · 00:04:12',title:'#1715 Layout changed',detail:'1 × page setup changed · Go back to this',by:'uiux.designer'},
-    {time:'02/12/2026 · 19:13:45',title:'#1714 Layout changed',detail:'1 × frame added · Go back to this',by:'uiux.designer'}]}
+  {label:'Today',date:'4 Dec 2026',entries:[
+    {time:'12:48',title:'Layout changed',detail:'1 frame was added to the layout.',by:'Editor'},
+    {time:'11:32',title:'Preflight warnings allowed or skipped',detail:'Warnings were reviewed before creating a print edition.',by:'Editor'},
+    {time:'10:18',title:'Published edition',detail:'A print edition was published. See Print Editions for the output.',by:'Editor'}]},
+  {label:'This Week',date:'30 Nov – 3 Dec 2026',entries:[
+    {time:'3 Dec · 16:42',title:'Layout changed',detail:'1 frame was moved on the page.',by:'Editor'},
+    {time:'2 Dec · 14:06',title:'Text edited',detail:'Text content was changed in a frame.',by:'Editor'},
+    {time:'1 Dec · 09:24',title:'Layout changed',detail:'1 frame was removed from the layout.',by:'Editor'}]},
+  {label:'Last Month · Nov 2026',date:'November 2026',entries:[
+    {time:'28 Nov · 15:20',title:'Content edited',detail:'Story content was updated.',by:'Editor'},
+    {time:'21 Nov · 11:05',title:'Page added',detail:'1 page was added to the story.',by:'Editor'}]},
+  {label:'Oct 2026',date:'October 2026',entries:[
+    {time:'18 Oct · 10:32',title:'Layout changed',detail:'The initial page layout was updated.',by:'Editor'}]}
 ];
 const editions:Group[]=[
-  {label:'Today',date:'4 Dec 2026',entries:[]},
-  {label:'This Week',date:'30 Nov – 4 Dec 2026',entries:[
-    {time:'03/12/2026 · 17:18:05',title:'Edition 3 · Print PDF',detail:'With print marks · PDF/X-4 · PSO Coated v3 (FOGRA51) · Published in event #1718',by:'superadmin'},
-    {time:'03/12/2026 · 17:16:29',title:'Edition 2 · PNG',detail:'300 dpi · for print · Published in event #1716',by:'superadmin'}]}
+  {label:'Today',date:'4 Dec 2026',entries:[
+    {time:'13:05',title:'Edition 3',detail:'Print output · 12 pages · preflight warnings allowed · PDF available to download.',by:'Download'}]},
+  {label:'This Week',date:'30 Nov – 3 Dec 2026',entries:[
+    {time:'2 Dec · 17:18',title:'Edition 2',detail:'Print output · 12 pages · preflight warnings allowed · PDF available to download.',by:'Download'}]},
+  {label:'Last Month · Nov 2026',date:'November 2026',entries:[
+    {time:'25 Nov · 12:44',title:'Edition 1',detail:'Print output · earlier edition · PDF available to download.',by:'Download'}]},
+  {label:'Oct 2026',date:'October 2026',entries:[]}
 ];
 
 export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
@@ -40,7 +47,7 @@ export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
         {expanded[group.label]&&<div className="history-events">{group.entries.length?group.entries.map((entry,index)=><details className="history-event" key={`${entry.time}-${index}`}>
           <summary><span className="history-marker">{tab==='changes'?<Clock3/>:<Printer/>}</span><span className="history-event-main"><strong>{entry.title}</strong><small>{entry.by}</small></span><time>{entry.time}</time><ChevronRight className="history-event-chevron"/></summary>
           <div className="history-event-detail"><FileText/><p>{entry.detail}</p></div>
-        </details>):<p className="history-empty">No records in the supplied history for this period.</p>}</div>}
+        </details>):<p className="history-empty">No print editions in this period.</p>}</div>}
       </section>)}
     </div>
   </aside>;
