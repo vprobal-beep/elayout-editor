@@ -40,7 +40,6 @@ export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
       <button type="button" role="tab" aria-selected={tab==='editions'} className={tab==='editions'?'active':''} onClick={()=>setTab('editions')}>Print Editions</button>
     </div>
     <div className="history-scroll" role="tabpanel">
-      <p className="history-sample">Sample timeline for this editor prototype</p>
       {groups.map(group=><section className="history-group" key={group.label}>
         <button type="button" className="history-group-toggle" aria-expanded={!!expanded[group.label]} onClick={()=>setExpanded(current=>({...current,[group.label]:!current[group.label]}))}>
           {expanded[group.label]?<ChevronDown/>:<ChevronRight/>}<strong>{group.label}</strong><span>{group.entries.length}</span>
