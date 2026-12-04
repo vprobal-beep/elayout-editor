@@ -1,5 +1,5 @@
 import {useState, type Dispatch, type SetStateAction} from 'react';
-import {ChevronDown, ChevronRight, Eye, EyeOff, Image, Lock, Minus, Plus, Scan, Search, Square, Type, Unlock} from 'lucide-react';
+import {ChevronDown, ChevronRight, Eye, EyeOff, FileText, Image, Lock, Minus, PanelBottom, PanelTop, Plus, Square, Type, Unlock, Layers3} from 'lucide-react';
 
 export type FrameItem = {name:string;visible:boolean;locked:boolean;opacity:number};
 
@@ -18,10 +18,8 @@ const groupFor=(name:string)=>{
 };
 
 export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved}:Props){
-  const [query,setQuery]=useState('');
   const [expanded,setExpanded]=useState<Record<string,boolean>>({Page:true,Header:false,Content:true,Footer:false});
   const [activeGroup,setActiveGroup]=useState('Content');
-  const search=query.trim().toLowerCase();
   const frameEntries=frames.map((frame,index)=>({frame,index}));
   const groupEntries=(group:string)=>{
     const entries=frameEntries.filter(({frame})=>groupFor(frame.name)===group);
@@ -56,26 +54,25 @@ export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved
     </span>;
   };
   const groups=['Header','Content','Footer'];
-  const visibleGroups=groups.filter(group=>!search||group.toLowerCase().includes(search)||groupEntries(group).some(({frame})=>frame.name.toLowerCase().includes(search)));
+  const groupIcons={Header:PanelTop,Content:Layers3,Footer:PanelBottom};
   return <div className="frames-tree">
     <div className="frames-tree-title"><strong>Frames &amp; Layers</strong><button type="button" aria-label="Add frame" title="Add frame" onClick={addFrame}><Plus/></button></div>
-    <label className="frames-tree-search"><Search aria-hidden="true"/><input aria-label="Search frames and layers" placeholder="Search frames & layers..." value={query} onChange={event=>setQuery(event.target.value)}/></label>
-    {visibleGroups.length>0?<div className="frames-tree-list">
+    <div className="frames-tree-list">
       <div className="tree-row tree-page">
         <button type="button" className="tree-disclosure" aria-label={`${expanded.Page?'Collapse':'Expand'} Page`} onClick={()=>toggle('Page')}>{expanded.Page?<ChevronDown/>:<ChevronRight/>}</button>
-        <Scan aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setActiveGroup('Page');setSelected(-1)}}>Page</button>
+        <FileText aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setActiveGroup('Page');setSelected(-1)}}>Page</button>
         {controls(frameEntries.map(({index})=>index),'Page')}
       </div>
-      {(expanded.Page||search)&&visibleGroups.map(group=>{
+      {expanded.Page&&groups.map(group=>{
         const entries=groupEntries(group);
-        const matches=entries.filter(({frame})=>!search||group.toLowerCase().includes(search)||frame.name.toLowerCase().includes(search));
+        const GroupIcon=groupIcons[group as keyof typeof groupIcons];
         return <div className="tree-group" key={group}>
           <div className={`tree-row tree-section ${activeGroup===group&&selected===-1?'active':''}`}>
             <button type="button" className="tree-disclosure" aria-label={`${expanded[group]?'Collapse':'Expand'} ${group}`} onClick={()=>toggle(group)}>{expanded[group]?<ChevronDown/>:<ChevronRight/>}</button>
-            <Scan aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setActiveGroup(group);setSelected(-1);toggle(group)}}>{group}</button>
+            <GroupIcon aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setActiveGroup(group);setSelected(-1);toggle(group)}}>{group}</button>
             {controls(entries.map(({index})=>index),group)}
           </div>
-          {(expanded[group]||search)&&matches.map(({frame,index})=>{
+          {expanded[group]&&entries.map(({frame,index})=>{
             const Icon=/image/i.test(frame.name)?Image:/rectangle/i.test(frame.name)?Square:/line/i.test(frame.name)?Minus:Type;
             return <div className={`tree-row tree-frame ${selected===index?'active':''}`} key={`${frame.name}-${index}`}>
               <Icon aria-hidden="true"/><button type="button" className="tree-name" onClick={()=>{setSelected(index);setActiveGroup(group);(document.querySelector('.properties-box') as HTMLElement|null)?.scrollTo({top:0})}}>{frame.name}</button>
@@ -84,6 +81,6 @@ export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved
           })}
         </div>;
       })}
-    </div>:<p className="tree-empty">No matching frames or layers</p>}
+    </div>
   </div>;
 }
