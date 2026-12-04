@@ -429,7 +429,6 @@ details p { padding-top: 10px; color: var(--muted); }
 .frames-tree-title button svg{width:15px;height:15px}
 .frames-tree-list{margin:0 4px 8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .tree-row{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 7px}
-.tree-row>svg{width:15px;height:15px;color:#59636a}
 .tree-row .tree-name{flex:1;min-width:0;padding:3px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
 .tree-disclosure{display:grid;place-items:center;flex:none;width:17px;height:22px;padding:0}
 .tree-disclosure svg{width:13px;height:13px}
