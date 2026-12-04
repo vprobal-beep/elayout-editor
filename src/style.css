@@ -422,3 +422,27 @@ details p { padding-top: 10px; color: var(--muted); }
 .inspector{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,0.6fr);gap:8px;min-height:0;padding:0;overflow:hidden;border:0;border-radius:0;background:transparent}
 .properties-box,.frames-box{min-height:0;padding:7px;overflow:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .frames-box .frame-tabs{margin:0 0 10px}
+.frames-tree{font-size:12px;color:#30383d}
+.frames-tree-title{display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:2px 8px 7px}
+.frames-tree-title strong{font-size:13px;font-weight:600}
+.frames-tree-title button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.frames-tree-title button svg{width:15px;height:15px}
+.frames-tree-search{display:flex;align-items:center;gap:8px;height:30px;margin:0 5px 11px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:var(--control);color:var(--muted)}
+.frames-tree-search svg{width:14px;height:14px}
+.frames-tree-search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;font-size:11px}
+.frames-tree-list{margin:0 4px 8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.tree-row{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 7px}
+.tree-row>svg{width:15px;height:15px;color:#59636a}
+.tree-row .tree-name{flex:1;min-width:0;padding:3px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.tree-disclosure{display:grid;place-items:center;flex:none;width:17px;height:22px;padding:0}
+.tree-disclosure svg{width:13px;height:13px}
+.tree-page{background:var(--control);font-weight:600}
+.tree-section{margin-left:11px;font-weight:600}
+.tree-section.active,.tree-frame.active{background:var(--selected)}
+.tree-frame{margin-left:32px;padding-left:9px;border-top:1px solid var(--line)}
+.tree-group{border-left:1px solid var(--line);margin-left:18px}
+.tree-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.tree-actions button{display:grid;place-items:center;width:22px;height:24px;padding:2px;color:#536068}
+.tree-actions button:hover,.frames-tree-title button:hover{background:var(--hover);border-radius:5px}
+.tree-actions svg{width:15px;height:15px}
+.tree-empty{margin:12px 8px;color:var(--muted);font-size:11px}
