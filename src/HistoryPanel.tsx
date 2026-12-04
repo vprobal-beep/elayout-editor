@@ -22,16 +22,6 @@ const changes:Group[]=[
   {label:'Oct 2026',date:'October 2026',entries:[
     {time:'18 Oct · 10:32',title:'Layout changed',detail:'The initial page layout was updated.',by:'Editor'}]}
 ];
-const editions:Group[]=[
-  {label:'Today',date:'4 Dec 2026',entries:[
-    {time:'13:05',title:'Edition 3',detail:'Print output · 12 pages · preflight warnings allowed · PDF available to download.',by:'Download'}]},
-  {label:'This Week',date:'30 Nov – 3 Dec 2026',entries:[
-    {time:'2 Dec · 17:18',title:'Edition 2',detail:'Print output · 12 pages · preflight warnings allowed · PDF available to download.',by:'Download'}]},
-  {label:'Last Month · Nov 2026',date:'November 2026',entries:[
-    {time:'25 Nov · 12:44',title:'Edition 1',detail:'Print output · earlier edition · PDF available to download.',by:'Download'}]},
-  {label:'Oct 2026',date:'October 2026',entries:[]}
-];
-
 function hierarchy(source:Group[]):Group[]{
   const today=source[0];
   const week=source[1];
@@ -40,9 +30,10 @@ function hierarchy(source:Group[]):Group[]{
 }
 
 export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
-  const [tab,setTab]=useState<'changes'|'editions'>('changes');
+  const [printOnly,setPrintOnly]=useState(false);
   const [expanded,setExpanded]=useState<Record<string,boolean>>({'Today':true,'This Week':true});
-  const groups=hierarchy(tab==='changes'?changes:editions);
+  const filterGroups=(groups:Group[]):Group[]=>groups.map(group=>({...group,entries:group.entries.filter(entry=>entry.title==='Published edition'),children:group.children?filterGroups(group.children):undefined})).filter(group=>group.entries.length||(group.children?.length??0)>0);
+  const groups=printOnly?filterGroups(hierarchy(changes)):hierarchy(changes);
   const count=(group:Group):number=>group.entries.length+(group.children?.reduce((sum,child)=>sum+count(child),0)??0);
   const renderGroup=(group:Group)=><section className="history-group" key={group.label}>
     <button type="button" className="history-group-toggle" aria-expanded={!!expanded[group.label]} onClick={()=>setExpanded(current=>({...current,[group.label]:!current[group.label]}))}>
@@ -54,17 +45,13 @@ export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
       {entry.current&&<span className="history-current"><i/>The story is here</span>}
       {entry.action&&<button type="button" className="history-reference-action" title="Requires the connected document engine" onClick={()=>window.alert(entry.action==='Download'?'The original edition file is needed to download this record.':'Restoring this version requires the original document history.')}>{entry.action}</button>}
     </article>:<details className="history-event" key={`${entry.time}-${index}`}>
-      <summary><span className="history-marker">{tab==='changes'?<Clock3/>:<Printer/>}</span><span className="history-event-main"><strong>{entry.title}</strong><small>{entry.by}</small></span><time>{entry.time}</time><ChevronRight className="history-event-chevron"/></summary>
+      <summary><span className="history-marker">{entry.title==='Published edition'?<Printer/>:<Clock3/>}</span><span className="history-event-main"><strong>{entry.title}</strong><small>{entry.by}</small></span><time>{entry.time}</time><ChevronRight className="history-event-chevron"/></summary>
       <div className="history-event-detail"><FileText/><p>{entry.detail}</p></div>
     </details>):<p className="history-empty">{group.label==='This Month'?'Earlier activity this month will appear here.':'No activity in this period.'}</p>}</div>)}
   </section>;
   return <aside className={`history-panel ${open?'open':''}`} aria-label="History" aria-hidden={!open}>
-    <div className="history-head"><div><h2>History</h2><p>Timeline of story activity</p></div><button type="button" aria-label="Close history" onClick={onClose}><X/></button></div>
-    <div className="history-tabs" role="tablist" aria-label="History view">
-      <button type="button" role="tab" aria-selected={tab==='changes'} className={tab==='changes'?'active':''} onClick={()=>setTab('changes')}>Change History</button>
-      <button type="button" role="tab" aria-selected={tab==='editions'} className={tab==='editions'?'active':''} onClick={()=>setTab('editions')}>Print Editions</button>
-    </div>
-    <div className="history-scroll" role="tabpanel">
+    <div className="history-head"><h2>Change History</h2><label className="history-print-filter">Print editions only<input type="checkbox" role="switch" checked={printOnly} onChange={event=>setPrintOnly(event.target.checked)}/></label><button type="button" aria-label="Close history" onClick={onClose}><X/></button></div>
+    <div className="history-scroll">
       {groups.map(renderGroup)}
     </div>
   </aside>;
