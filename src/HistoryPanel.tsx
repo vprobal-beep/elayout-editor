@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {ChevronDown, ChevronRight, Clock3, FileText, Printer, X} from 'lucide-react';
 
 type Entry={time:string;title:string;detail:string;by:string};
-type Group={label:string;date:string;entries:Entry[]};
+type Group={label:string;date:string;entries:Entry[];children?:Group[]};
 
 const changes:Group[]=[
   {label:'Today',date:'4 Dec 2026',entries:[
@@ -29,10 +29,27 @@ const editions:Group[]=[
   {label:'Oct 2026',date:'October 2026',entries:[]}
 ];
 
+function hierarchy(source:Group[]):Group[]{
+  const today=source[0];
+  const week=source[1];
+  const days=[today,...['Thursday · 3 Dec','Wednesday · 2 Dec','Tuesday · 1 Dec','Monday · 30 Nov'].map((label,index)=>({label,date:label,entries:week.entries.filter(entry=>entry.time.startsWith(['3 Dec','2 Dec','1 Dec','30 Nov'][index]))}))];
+  return [{label:'This Week',date:'30 Nov – 4 Dec 2026',entries:[],children:days},{label:'This Month',date:'December 2026',entries:[]},...source.slice(2).map(group=>({...group,label:group.label.replace('Last Month · ','')}))];
+}
+
 export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
   const [tab,setTab]=useState<'changes'|'editions'>('changes');
   const [expanded,setExpanded]=useState<Record<string,boolean>>({'Today':true,'This Week':true});
-  const groups=tab==='changes'?changes:editions;
+  const groups=hierarchy(tab==='changes'?changes:editions);
+  const count=(group:Group):number=>group.entries.length+(group.children?.reduce((sum,child)=>sum+count(child),0)??0);
+  const renderGroup=(group:Group)=><section className="history-group" key={group.label}>
+    <button type="button" className="history-group-toggle" aria-expanded={!!expanded[group.label]} onClick={()=>setExpanded(current=>({...current,[group.label]:!current[group.label]}))}>
+      {expanded[group.label]?<ChevronDown/>:<ChevronRight/>}<strong>{group.label}</strong><span>{count(group)}</span>
+    </button>
+    {expanded[group.label]&&(group.children?<div className="history-days">{group.children.map(renderGroup)}</div>:<div className="history-events">{group.entries.length?group.entries.map((entry,index)=><details className="history-event" key={`${entry.time}-${index}`}>
+      <summary><span className="history-marker">{tab==='changes'?<Clock3/>:<Printer/>}</span><span className="history-event-main"><strong>{entry.title}</strong><small>{entry.by}</small></span><time>{entry.time}</time><ChevronRight className="history-event-chevron"/></summary>
+      <div className="history-event-detail"><FileText/><p>{entry.detail}</p></div>
+    </details>):<p className="history-empty">{group.label==='This Month'?'Earlier activity this month will appear here.':'No activity in this period.'}</p>}</div>)}
+  </section>;
   return <aside className={`history-panel ${open?'open':''}`} aria-label="History" aria-hidden={!open}>
     <div className="history-head"><div><h2>History</h2><p>Timeline of story activity</p></div><button type="button" aria-label="Close history" onClick={onClose}><X/></button></div>
     <div className="history-tabs" role="tablist" aria-label="History view">
@@ -40,15 +57,7 @@ export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
       <button type="button" role="tab" aria-selected={tab==='editions'} className={tab==='editions'?'active':''} onClick={()=>setTab('editions')}>Print Editions</button>
     </div>
     <div className="history-scroll" role="tabpanel">
-      {groups.map(group=><section className="history-group" key={group.label}>
-        <button type="button" className="history-group-toggle" aria-expanded={!!expanded[group.label]} onClick={()=>setExpanded(current=>({...current,[group.label]:!current[group.label]}))}>
-          {expanded[group.label]?<ChevronDown/>:<ChevronRight/>}<strong>{group.label}</strong><span>{group.entries.length}</span>
-        </button>
-        {expanded[group.label]&&<div className="history-events">{group.entries.length?group.entries.map((entry,index)=><details className="history-event" key={`${entry.time}-${index}`}>
-          <summary><span className="history-marker">{tab==='changes'?<Clock3/>:<Printer/>}</span><span className="history-event-main"><strong>{entry.title}</strong><small>{entry.by}</small></span><time>{entry.time}</time><ChevronRight className="history-event-chevron"/></summary>
-          <div className="history-event-detail"><FileText/><p>{entry.detail}</p></div>
-        </details>):<p className="history-empty">No print editions in this period.</p>}</div>}
-      </section>)}
+      {groups.map(renderGroup)}
     </div>
   </aside>;
 }
