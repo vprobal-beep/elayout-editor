@@ -6,26 +6,26 @@ type Group={label:string;date:string;entries:Entry[]};
 
 const changes:Group[]=[
   {label:'Today',date:'4 Dec 2026',entries:[
-    {time:'12:48',title:'Layout saved',detail:'Saved changes to the current layout.',by:'You'},
-    {time:'11:32',title:'Frame updated',detail:'Image 32 moved and resized on page 1.',by:'You'},
-    {time:'10:18',title:'Text updated',detail:'Title Text Frame edited on page 1.',by:'You'}]},
+    {time:'12:48',title:'Layout changed',detail:'1 frame was added to the layout.',by:'Editor'},
+    {time:'11:32',title:'Preflight warnings allowed or skipped',detail:'Warnings were reviewed before creating a print edition.',by:'Editor'},
+    {time:'10:18',title:'Published edition',detail:'A print edition was published. See Print Editions for the output.',by:'Editor'}]},
   {label:'This Week',date:'30 Nov – 3 Dec 2026',entries:[
-    {time:'3 Dec · 16:42',title:'Page setup changed',detail:'Page dimensions and bleed settings updated.',by:'You'},
-    {time:'2 Dec · 14:06',title:'Layout saved',detail:'Saved the story layout.',by:'You'},
-    {time:'1 Dec · 09:24',title:'Frame added',detail:'A new image frame was added to page 2.',by:'You'}]},
+    {time:'3 Dec · 16:42',title:'Layout changed',detail:'1 frame was moved on the page.',by:'Editor'},
+    {time:'2 Dec · 14:06',title:'Text edited',detail:'Text content was changed in a frame.',by:'Editor'},
+    {time:'1 Dec · 09:24',title:'Layout changed',detail:'1 frame was removed from the layout.',by:'Editor'}]},
   {label:'Last Month · Nov 2026',date:'November 2026',entries:[
-    {time:'28 Nov · 15:20',title:'Layout saved',detail:'Saved changes across pages 1–3.',by:'You'},
-    {time:'21 Nov · 11:05',title:'Page added',detail:'A new page was added to the story.',by:'You'}]},
+    {time:'28 Nov · 15:20',title:'Content edited',detail:'Story content was updated.',by:'Editor'},
+    {time:'21 Nov · 11:05',title:'Page added',detail:'1 page was added to the story.',by:'Editor'}]},
   {label:'Oct 2026',date:'October 2026',entries:[
-    {time:'18 Oct · 10:32',title:'Story created',detail:'The story and its initial layout were created.',by:'You'}]}
+    {time:'18 Oct · 10:32',title:'Layout changed',detail:'The initial page layout was updated.',by:'Editor'}]}
 ];
 const editions:Group[]=[
   {label:'Today',date:'4 Dec 2026',entries:[
-    {time:'13:05',title:'Print edition 3',detail:'12 pages · Print · 210 × 210 mm · 3 mm bleed.',by:'Ready to view'}]},
+    {time:'13:05',title:'Edition 3',detail:'Print output · 12 pages · preflight warnings allowed · PDF available to download.',by:'Download'}]},
   {label:'This Week',date:'30 Nov – 3 Dec 2026',entries:[
-    {time:'2 Dec · 17:18',title:'Print edition 2',detail:'12 pages · Print · 210 × 210 mm.',by:'Ready to view'}]},
+    {time:'2 Dec · 17:18',title:'Edition 2',detail:'Print output · 12 pages · preflight warnings allowed · PDF available to download.',by:'Download'}]},
   {label:'Last Month · Nov 2026',date:'November 2026',entries:[
-    {time:'25 Nov · 12:44',title:'Print edition 1',detail:'10 pages · Print · 210 × 210 mm.',by:'Ready to view'}]},
+    {time:'25 Nov · 12:44',title:'Edition 1',detail:'Print output · earlier edition · PDF available to download.',by:'Download'}]},
   {label:'Oct 2026',date:'October 2026',entries:[]}
 ];
 
