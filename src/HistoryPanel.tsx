@@ -1,14 +1,17 @@
 import {useState} from 'react';
 import {ChevronDown, ChevronRight, Clock3, FileText, Printer, X} from 'lucide-react';
 
-type Entry={time:string;title:string;detail:string;by:string};
+type Entry={time:string;title:string;detail:string;by:string;id?:string;action?:string;current?:boolean};
 type Group={label:string;date:string;entries:Entry[];children?:Group[]};
 
 const changes:Group[]=[
   {label:'Today',date:'4 Dec 2026',entries:[
-    {time:'12:48',title:'Layout changed',detail:'1 frame was added to the layout.',by:'Editor'},
-    {time:'11:32',title:'Preflight warnings allowed or skipped',detail:'Warnings were reviewed before creating a print edition.',by:'Editor'},
-    {time:'10:18',title:'Published edition',detail:'A print edition was published. See Print Editions for the output.',by:'Editor'}]},
+    {id:'1720',time:'03/12/2026, 18:33:54',title:'Layout changed',detail:'1 × frame changed',by:'superadmin',current:true},
+    {id:'1719',time:'03/12/2026, 17:18:05',title:'Preflight warnings acknowledged',detail:'',by:'superadmin'},
+    {id:'1718',time:'03/12/2026, 17:18:05',title:'Published edition',detail:'Print PDF · with print marks · PDF/X-4 · PSO Coated v3 (FOGRA51) · edition 3',by:'superadmin',action:'Download'},
+    {id:'1717',time:'03/12/2026, 17:16:29',title:'Preflight warnings acknowledged',detail:'',by:'superadmin'},
+    {id:'1716',time:'03/12/2026, 17:16:29',title:'Published edition',detail:'PNG · 300 dpi · for print · edition 2',by:'superadmin',action:'Download'},
+    {id:'1715',time:'03/12/2026, 00:04:12',title:'Layout changed',detail:'1 × page setup changed',by:'uiux.designer',action:'Go back to this'}]},
   {label:'This Week',date:'30 Nov – 3 Dec 2026',entries:[
     {time:'3 Dec · 16:42',title:'Layout changed',detail:'1 frame was moved on the page.',by:'Editor'},
     {time:'2 Dec · 14:06',title:'Text edited',detail:'Text content was changed in a frame.',by:'Editor'},
@@ -45,7 +48,12 @@ export function HistoryPanel({open,onClose}:{open:boolean;onClose:()=>void}){
     <button type="button" className="history-group-toggle" aria-expanded={!!expanded[group.label]} onClick={()=>setExpanded(current=>({...current,[group.label]:!current[group.label]}))}>
       {expanded[group.label]?<ChevronDown/>:<ChevronRight/>}<strong>{group.label}</strong><span>{count(group)}</span>
     </button>
-    {expanded[group.label]&&(group.children?<div className="history-days">{group.children.map(renderGroup)}</div>:<div className="history-events">{group.entries.length?group.entries.map((entry,index)=><details className="history-event" key={`${entry.time}-${index}`}>
+    {expanded[group.label]&&(group.children?<div className="history-days">{group.children.map(renderGroup)}</div>:<div className="history-events">{group.entries.length?group.entries.map((entry,index)=>entry.id?<article className="history-reference-card" key={entry.id}>
+      <div className="history-reference-heading"><span className="history-reference-id">#{entry.id}</span><strong>{entry.title}</strong><span>· {entry.by}</span></div><time>{entry.time}</time>
+      {entry.detail&&<p>{entry.detail}</p>}
+      {entry.current&&<span className="history-current"><i/>The story is here</span>}
+      {entry.action&&<button type="button" className="history-reference-action" title="Requires the connected document engine" onClick={()=>window.alert(entry.action==='Download'?'The original edition file is needed to download this record.':'Restoring this version requires the original document history.')}>{entry.action}</button>}
+    </article>:<details className="history-event" key={`${entry.time}-${index}`}>
       <summary><span className="history-marker">{tab==='changes'?<Clock3/>:<Printer/>}</span><span className="history-event-main"><strong>{entry.title}</strong><small>{entry.by}</small></span><time>{entry.time}</time><ChevronRight className="history-event-chevron"/></summary>
       <div className="history-event-detail"><FileText/><p>{entry.detail}</p></div>
     </details>):<p className="history-empty">{group.label==='This Month'?'Earlier activity this month will appear here.':'No activity in this period.'}</p>}</div>)}
