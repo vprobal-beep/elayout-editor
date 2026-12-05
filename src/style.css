@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 :root {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Libre Franklin", Arial, Helvetica, sans-serif;
   font-size: 13px;
   color: #24292c;
   background: #ffffff;
@@ -497,3 +498,5 @@ details p { padding-top: 10px; color: var(--muted); }
 .standalone-navigation .workspace-rail button[aria-pressed=true]{width:calc(100% - 5px);align-self:flex-end;border-top-right-radius:0;border-bottom-right-radius:0}
 
 .standalone-navigation .workspace-rail{width:78px}.workspace-rail .workspace-logo{width:44px;height:44px}.workspace-rail .workspace-logo svg{width:26px;height:26px}.standalone-navigation .workspace-rail button{width:72px;min-height:72px;gap:6px}.standalone-navigation .workspace-rail button>svg{width:25px;height:25px}.standalone-navigation .workspace-rail small{font-size:12px}.standalone-navigation .workspace-rail button[aria-pressed=true]{width:calc(100% - 5px)}.standalone-navigation .workspace-column{width:218px;padding:14px 9px}.workspace-column-title{font-size:15px}.workspace-column-head button{width:28px;height:28px}.workspace-column-head button svg{width:17px;height:17px}.workspace-links{gap:4px}.workspace-links button{min-height:40px;padding:9px 10px;gap:12px;font-size:13px}.workspace-links button svg{width:18px;height:18px}
+
+.art { font-family: Arial, Helvetica, sans-serif; }
