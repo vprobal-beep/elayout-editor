@@ -478,3 +478,18 @@ details p { padding-top: 10px; color: var(--muted); }
 .standalone-navigation .workspace-rail{width:72px;background:#17191c;border-color:#17191c;color:#f5f6f7;padding:12px 5px;gap:10px}.workspace-rail .workspace-logo{width:40px;height:40px;background:#30343a;margin-bottom:12px}.workspace-rail .workspace-logo svg{width:25px;height:25px}.standalone-navigation .workspace-rail button{width:60px;min-height:62px;padding:10px 3px;gap:7px;border-radius:8px;color:#e9ecef}.standalone-navigation .workspace-rail button>svg{width:24px;height:24px;stroke-width:1.8}.standalone-navigation .workspace-rail small{font-size:10px;font-weight:500;line-height:1.2}.standalone-navigation .workspace-rail button:hover{background:#30343a}.standalone-navigation .workspace-rail button[aria-pressed=true]{background:#41464d;color:#fff}
 
 .workspace-column-title{flex:1;padding:6px 3px;font-size:13px;font-weight:600}
+
+/* Workspace navigation: joined dark rail and drawer. */
+.standalone-navigation{gap:0;border-radius:12px;overflow:hidden;background:#151517}
+.standalone-navigation .workspace-rail{width:62px;padding:10px 0;gap:0;border:0;border-radius:0;background:#151517;color:#8e9194}
+.workspace-rail .workspace-logo{width:36px;height:36px;margin:0 0 18px;background:#2c3036;border-radius:7px;color:#f3f4f5}
+.workspace-rail .workspace-logo svg{width:22px;height:22px}
+.standalone-navigation .workspace-rail button{width:56px;min-height:64px;padding:8px 2px;gap:5px;border-radius:7px 0 0 7px;color:#8e9194}
+.standalone-navigation .workspace-rail button>svg{width:21px;height:21px;stroke-width:1.7}
+.standalone-navigation .workspace-rail small{font-size:10px;font-weight:400}
+.standalone-navigation .workspace-rail button:hover{background:#292d33;color:#e7e9eb}
+.standalone-navigation .workspace-rail button[aria-pressed=true]{background:#34383e;color:#fff}
+.standalone-navigation .workspace-rail .workspace-settings{color:#f4f5f6}
+.standalone-navigation .workspace-column{width:174px;padding:11px 7px;border:0;border-radius:0;background:#34383e;color:#e4e5e7}
+.workspace-column-head{gap:0;margin-bottom:13px;padding-left:2px}.workspace-column-title{font-size:12px;font-weight:600;color:#fff}.workspace-column-head button{color:#f0f1f2}.workspace-column-head button svg{width:14px;height:14px}
+.workspace-links{gap:3px}.workspace-links button{justify-content:flex-start;gap:10px;min-height:32px;padding:7px 8px;border-radius:6px;font-size:11px;font-weight:400;color:#d5d7da}.workspace-links button svg{width:14px;height:14px;color:#999da2}.workspace-links button:hover{background:#454a51}.workspace-links button.active{background:#e2e6e7;color:#17191c;font-weight:600}.workspace-links button.active svg{color:#17191c}
