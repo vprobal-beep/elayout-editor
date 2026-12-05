@@ -512,3 +512,5 @@ details p { padding-top: 10px; color: var(--muted); }
 .workspace-scroll-wrap{position:relative;flex:1;min-height:0}.workspace-full-scroll{height:100%;padding-right:10px;scrollbar-width:none}.workspace-full-scroll::-webkit-scrollbar{display:none}.workspace-scroll-track{position:absolute;right:0;top:0;bottom:0;width:9px;background:#151517;cursor:pointer;touch-action:none}.workspace-scroll-thumb{position:absolute;top:0;left:2px;right:2px;min-height:32px;background:#6e7073;border-radius:5px}.workspace-scroll-track:hover .workspace-scroll-thumb{background:#8d9093}
 
 .workspace-full-header button,.standalone-navigation .workspace-rail .workspace-expand{background:transparent;color:#a8adb2}.workspace-full-header button:hover,.standalone-navigation .workspace-rail .workspace-expand:hover{background:transparent;color:#fff}
+
+.workspace-rail-header{position:relative;justify-content:flex-start;padding-left:10px}.standalone-navigation .workspace-rail .workspace-expand{position:absolute;right:3px;top:3px}.workspace-full-header{position:relative;padding-right:28px}.workspace-full-header button{position:absolute;right:3px;top:3px;width:24px;height:32px;padding:3px}
