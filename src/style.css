@@ -518,3 +518,5 @@ details p { padding-top: 10px; color: var(--muted); }
 .pages-collapse-toggle,.pages-collapsed .pages-collapse-toggle{top:68px}
 
 .pages-collapsed .pages .panel-title{justify-content:center}.pages-collapsed .pages .panel-title>button[aria-label="Add page"]{margin-left:0;margin-right:0}.pages-collapse-toggle,.pages-collapsed .pages-collapse-toggle{top:112px}
+
+.standalone-navigation .workspace-rail button>svg{width:20px;height:20px}.standalone-navigation .workspace-rail small{font-size:10px}.standalone-navigation .workspace-rail .workspace-expand svg{width:17px;height:17px}
