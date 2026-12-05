@@ -514,3 +514,5 @@ details p { padding-top: 10px; color: var(--muted); }
 .workspace-full-header button,.standalone-navigation .workspace-rail .workspace-expand{background:transparent;color:#a8adb2}.workspace-full-header button:hover,.standalone-navigation .workspace-rail .workspace-expand:hover{background:transparent;color:#fff}
 
 .workspace-rail-header{position:relative;justify-content:flex-start;padding-left:10px}.standalone-navigation .workspace-rail .workspace-expand{position:absolute;right:3px;top:3px}.workspace-full-header{position:relative;padding-right:28px}.workspace-full-header button{position:absolute;right:3px;top:3px;width:24px;height:32px;padding:3px}
+
+.pages-collapse-toggle,.pages-collapsed .pages-collapse-toggle{top:68px}
