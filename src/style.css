@@ -493,3 +493,5 @@ details p { padding-top: 10px; color: var(--muted); }
 .standalone-navigation .workspace-column{width:174px;padding:11px 7px;border:0;border-radius:0;background:#34383e;color:#e4e5e7}
 .workspace-column-head{gap:0;margin-bottom:13px;padding-left:2px}.workspace-column-title{font-size:12px;font-weight:600;color:#fff}.workspace-column-head button{color:#f0f1f2}.workspace-column-head button svg{width:14px;height:14px}
 .workspace-links{gap:3px}.workspace-links button{justify-content:flex-start;gap:10px;min-height:32px;padding:7px 8px;border-radius:6px;font-size:11px;font-weight:400;color:#d5d7da}.workspace-links button svg{width:14px;height:14px;color:#999da2}.workspace-links button:hover{background:#454a51}.workspace-links button.active{background:#e2e6e7;color:#17191c;font-weight:600}.workspace-links button.active svg{color:#17191c}
+
+.standalone-navigation .workspace-rail button[aria-pressed=true]{width:calc(100% - 5px);align-self:flex-end;border-top-right-radius:0;border-bottom-right-radius:0}
