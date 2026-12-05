@@ -508,3 +508,5 @@ details p { padding-top: 10px; color: var(--muted); }
 .workspace-full-scroll{flex:1}.workspace-full-settings{flex:none;margin-top:8px;border-top:1px solid #35383d;border-radius:0;padding-top:12px}
 
 .workspace-full-scroll,.workspace-column{scrollbar-color:#6e7073 #151517;scrollbar-width:auto}.workspace-full-scroll::-webkit-scrollbar,.workspace-column::-webkit-scrollbar{width:10px}.workspace-full-scroll::-webkit-scrollbar-thumb,.workspace-column::-webkit-scrollbar-thumb{background:#6e7073;border:1px solid #151517}.workspace-full-scroll::-webkit-scrollbar-thumb:hover,.workspace-column::-webkit-scrollbar-thumb:hover{background:#8d9093}
+
+.workspace-scroll-wrap{position:relative;flex:1;min-height:0}.workspace-full-scroll{height:100%;padding-right:10px;scrollbar-width:none}.workspace-full-scroll::-webkit-scrollbar{display:none}.workspace-scroll-track{position:absolute;right:0;top:0;bottom:0;width:9px;background:#151517;cursor:pointer;touch-action:none}.workspace-scroll-thumb{position:absolute;top:0;left:2px;right:2px;min-height:32px;background:#6e7073;border-radius:5px}.workspace-scroll-track:hover .workspace-scroll-thumb{background:#8d9093}
