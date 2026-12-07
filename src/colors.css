@@ -1,0 +1,135 @@
+/* Colour system: change these semantic values to retheme the editor. */
+.editor-shell {
+  --brand: #1680fb;
+  --brand-strong: #0965c8;
+  --brand-soft: #eaf3ff;
+  --surface-workspace: #f4f7fb;
+  --surface-panel: #ffffff;
+  --surface-control: #edf1f5;
+  --surface-hover: #e6edf5;
+  --surface-selected: #eaf3ff;
+  --border-default: #d8e1eb;
+  --text-primary: #17212f;
+  --text-secondary: #536579;
+  --text-inverse: #ffffff;
+  --nav-background: #10243b;
+  --nav-surface: #1a3450;
+  --nav-hover: #254765;
+  --nav-text: #d4dfeb;
+  --nav-icon: #a9bdcf;
+  --status-success: #16845b;
+  --status-warning: #b96a00;
+  --status-warning-surface: #fff7ed;
+  --status-warning-border: #f2c38d;
+  --status-info: #0965c8;
+  --status-info-surface: #eff7ff;
+  --status-info-border: #a9d1fa;
+  --status-error: #c63838;
+  --focus-ring: #1680fb;
+  --editor-backdrop: var(--surface-workspace);
+  color: var(--text-primary);
+}
+.editor-shell.dark {
+  --surface-workspace: #18232e;
+  --surface-panel: #18242e;
+  --surface-control: #263642;
+  --surface-hover: #314554;
+  --surface-selected: #253f59;
+  --border-default: #405260;
+  --text-primary: #edf4fa;
+  --text-secondary: #bacbd9;
+  --brand-soft: #253f59;
+  --status-success: #75d99a;
+  --status-warning: #ffc05a;
+  --status-warning-surface: #3b2c1b;
+  --status-warning-border: #93601e;
+  --status-info: #78baff;
+  --status-info-surface: #1c3041;
+  --status-info-border: #386a99;
+  --status-error: #ff9999;
+  --editor-backdrop: var(--surface-workspace);
+}
+.editor-shell > .app,.editor-shell > .app.dark {
+  --panel: var(--surface-panel); --control: var(--surface-control);
+  --line: var(--border-default); --hover: var(--surface-hover);
+  --selected: var(--surface-selected); --track: var(--surface-control);
+  --text: var(--text-primary); --muted: var(--text-secondary);
+  color: var(--text-primary);
+}
+.editor-shell .standalone-navigation,.editor-shell .standalone-navigation .workspace-rail,.editor-shell .workspace-full,.editor-shell .workspace-scroll-track{background:var(--nav-background)}
+.editor-shell .standalone-navigation .workspace-column,.editor-shell .workspace-full-group>div,.editor-shell .workspace-settings-menu{background:var(--nav-surface)}
+.editor-shell .workspace-full-group button,.editor-shell .workspace-settings-menu button,.editor-shell .workspace-links button,.editor-shell .workspace-full-settings,.editor-shell .standalone-navigation .workspace-rail button{color:var(--nav-text)}
+.editor-shell .workspace-full-group button svg,.editor-shell .workspace-settings-menu button svg,.editor-shell .workspace-links button svg{color:var(--nav-icon)}
+.editor-shell .workspace-full-group button:hover,.editor-shell .workspace-settings-menu button:hover,.editor-shell .workspace-links button:hover,.editor-shell .standalone-navigation .workspace-rail button:hover,.editor-shell .workspace-full-settings:hover{background:var(--nav-hover);color:var(--text-inverse)}
+.editor-shell .workspace-full-group button.active,.editor-shell .workspace-links button.active{background:var(--brand-strong);color:var(--text-inverse)}
+.editor-shell .workspace-full-group button.active svg,.editor-shell .workspace-links button.active svg{color:var(--text-inverse)}
+.editor-shell .standalone-navigation .workspace-rail button[aria-pressed=true]{background:var(--nav-surface);color:var(--text-inverse)}
+.editor-shell .workspace-scroll-thumb{background:#6f8295}
+.editor-shell :is(button,input,select,summary):focus-visible{outline-color:var(--focus-ring)}
+.editor-shell .preflight-group-warning{border-color:var(--status-warning-border);background:var(--status-warning-surface)}
+.editor-shell .preflight-group-info{border-color:var(--status-info-border);background:var(--status-info-surface)}
+.editor-shell .preflight-group-warning>summary .preflight-warning{stroke:var(--status-warning)}
+.editor-shell .preflight-group-info>summary .preflight-info{stroke:var(--status-info)}
+.editor-shell .preflight-indicator .preflight-warning{stroke:var(--status-warning)}
+.editor-shell .preflight-indicator .preflight-info{stroke:var(--status-info)}
+.editor-shell .preflight-indicator .preflight-ok{stroke:var(--status-success)}
+.editor-shell .inspector .page-subtabs button.active{border-bottom-color:var(--brand);color:var(--text-primary)}
+.editor-shell .inspector-switch button[aria-selected=true]{color:var(--text-primary)}
+/* Reference palette: slate navigation, cool grey workspace and vivid blue accents. */
+.editor-shell {
+  --brand: #1680fb;
+  --brand-strong: #0754d8;
+  --brand-soft: #d6e4fa;
+  --surface-workspace: #e9eef5;
+  --surface-panel: #ffffff;
+  --surface-control: #f0f3f7;
+  --surface-hover: #e3eaf3;
+  --surface-selected: #d5e4fa;
+  --border-default: #d8dfe8;
+  --text-primary: #172438;
+  --text-secondary: #506078;
+  --nav-background: #1c2733;
+  --nav-surface: #273746;
+  --nav-hover: #354b60;
+  --nav-text: #e5ebf2;
+  --nav-icon: #b8c5d3;
+}
+.editor-shell.dark {
+  --surface-workspace: #18222c;
+  --surface-panel: #1d2935;
+  --surface-control: #2a3948;
+  --surface-hover: #34495b;
+  --surface-selected: #294768;
+  --border-default: #425466;
+  --text-primary: #edf3fa;
+  --text-secondary: #c1cfdd;
+  --brand-soft: #294768;
+}
+
+/* Bottom-bar controls */
+.editor-shell{--zoom-track:#9bacc0;--zoom-button:#e8eef6}
+.editor-shell.dark{--zoom-track:#647c91;--zoom-button:#344b60}
+.editor-shell .display-controls input[type=checkbox]:checked{background:var(--brand)}
+.editor-shell .zoom-controls input[type=range]{appearance:none;width:68px;height:4px;padding:0;border:0;border-radius:4px;accent-color:var(--brand)}
+.editor-shell .zoom-controls input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:1px solid var(--border-default);border-radius:50%;background:#fff;box-shadow:0 1px 3px #17243830}
+.editor-shell .zoom-controls input[type=range]::-moz-range-thumb{width:12px;height:12px;border:1px solid var(--border-default);border-radius:50%;background:#fff;box-shadow:0 1px 3px #17243830}
+.editor-shell .zoom-controls .border{background:var(--zoom-button);color:var(--text-primary);border-color:transparent}
+.editor-shell .zoom-controls .border:hover{background:var(--surface-hover)}
+
+.editor-shell .workspace-logo{background:var(--brand);color:#fff}
+/* Collapsed navigation: keep the active destination prominent. */
+.editor-shell .standalone-navigation .workspace-rail>button:not(.workspace-expand){opacity:.6;transition:opacity .15s ease,background-color .15s ease}
+.editor-shell .standalone-navigation .workspace-rail>button[aria-pressed=true],.editor-shell .standalone-navigation .workspace-rail>button:hover,.editor-shell .standalone-navigation .workspace-rail>button:focus-visible{opacity:1}
+/* Page and layer rows share a full-row hover treatment. */
+.editor-shell .page-row.selected::before{background:var(--brand)}
+.editor-shell .page-row.selected .thumbnail{outline-color:var(--brand)}
+.editor-shell .page-row:not(.selected):hover{background:var(--surface-hover)}
+.editor-shell .page-row>button:hover{background:transparent}
+.editor-shell .tree-row:not(.active):hover{background:var(--surface-hover)}
+.editor-shell .tree-row.active,.editor-shell .app.dark .tree-row.active{background:var(--surface-selected)}
+.editor-shell .tree-row button:hover{background:transparent}
+
+.language-selector{display:inline-flex;align-items:center;position:relative;gap:5px;color:var(--text-primary)}
+.language-selector>svg{position:absolute;left:7px;width:16px;height:16px;pointer-events:none}
+.language-selector select{height:32px;padding:5px 26px 5px 28px;border:1px solid var(--border-default);border-radius:7px;background-color:var(--surface-panel);color:var(--text-primary);cursor:pointer}
+.editor-shell.dark{--nav-background:#101820;--nav-surface:#1b2936;--nav-hover:#293c4d}
