@@ -816,3 +816,28 @@ main>footer{left:var(--space-2);right:var(--space-2);gap:var(--space-2);padding:
 .properties-box.page-properties-active>.arrange-section {
   display: none !important;
 }
+
+.tree-page .tree-name {
+  font-size: 13px !important;
+  line-height: 18px !important;
+  font-weight: 600;
+}
+.tree-section .tree-name {
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 600;
+}
+.tree-frame {
+  min-height: 28px;
+}
+.tree-frame > svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+.tree-frame .tree-name {
+  font-size: 10.5px !important;
+  line-height: 15px !important;
+  font-weight: 400;
+}
+
