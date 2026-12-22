@@ -17,6 +17,7 @@ export function hintKeyForFrame(index: number): string {
   if (index === 5) return 'title';
   if (index === 4) return 'subtitle';
   if (index === 2) return 'dealer';
+  if (index === 99) return 'table';
   return `frame-${index}`;
 }
 
@@ -341,6 +342,7 @@ const ART_FRAME_SELECTORS: Record<number, string> = {
   6: '.title-block',
   7: '.dealer',
   8: '.background',
+  99: '.art-sample-table',
 };
 
 /**
@@ -361,16 +363,20 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
       const overlayRect = overlay.getBoundingClientRect();
       if (!overlayRect.width || !overlayRect.height) return;
 
-      const edgePad = 14;
+      const edgePad = 11;
       const next: ArtworkHintItem[] = [];
-      frames.forEach((frame, index) => {
-        if (!frame.visible) return;
+      const entries: Array<{index: number; name: string; visible: boolean}> = [
+        ...frames.map((frame, index) => ({index, name: frame.name, visible: frame.visible})),
+        {index: 99, name: 'Sample table', visible: true},
+      ];
+      entries.forEach(({index, name, visible}) => {
+        if (!visible) return;
         const hint = getActiveHint(dealerHints, hintKeyForFrame(index));
         if (!hint) return;
         const selector = ART_FRAME_SELECTORS[index];
         const target = selector ? art.querySelector(selector) : null;
-        let topPx = 18;
-        let leftPx = overlayRect.width - 18;
+        let topPx = 14;
+        let leftPx = overlayRect.width - 14;
         if (target) {
           const rect = target.getBoundingClientRect();
           if (rect.width > 0 && rect.height > 0) {
@@ -378,8 +384,8 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
             const rawTop = rect.top - overlayRect.top;
             if (index === 8) {
               // Full-bleed background frame: tuck inside the top-right corner of the artboard.
-              leftPx = overlayRect.width - 18;
-              topPx = 18;
+              leftPx = overlayRect.width - 14;
+              topPx = 14;
             } else {
               // Clamp gently inside the artboard bounds so edge-hugging frames remain unclipped.
               leftPx = Math.max(edgePad, Math.min(overlayRect.width - edgePad, rawLeft));
@@ -389,7 +395,7 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
         }
         next.push({
           index,
-          label: frame.name,
+          label: name,
           hint,
           topPx,
           leftPx,

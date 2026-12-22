@@ -93,6 +93,14 @@
   --nav-hover: #354b60;
   --nav-text: #e5ebf2;
   --nav-icon: #b8c5d3;
+  --tooltip-surface: #ffffff;
+  --tooltip-border: #a9d1fa;
+  --tooltip-text: #172438;
+  --tooltip-muted: #506078;
+  --tooltip-accent: #1680fb;
+  --tooltip-accent-hover: #0754d8;
+  --tooltip-surface-active: #eff7ff;
+  --tooltip-border-active: #a9d1fa;
 }
 .editor-shell.dark {
   --surface-workspace: #18222c;
@@ -104,6 +112,14 @@
   --text-primary: #edf3fa;
   --text-secondary: #c1cfdd;
   --brand-soft: #294768;
+  --tooltip-surface: #1d2935;
+  --tooltip-border: #386a99;
+  --tooltip-text: #edf3fa;
+  --tooltip-muted: #c1cfdd;
+  --tooltip-accent: #78baff;
+  --tooltip-accent-hover: #a9d1fa;
+  --tooltip-surface-active: #1c3041;
+  --tooltip-border-active: #386a99;
 }
 
 /* Bottom-bar controls */
