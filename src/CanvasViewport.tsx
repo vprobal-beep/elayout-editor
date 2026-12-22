@@ -5,13 +5,12 @@ const RULER_MARKS = Array.from({length: 11}, (_, index) => index * 20);
 
 interface CanvasViewportProps {
   children: ReactNode;
-  overlay?: ReactNode;
   zoom: number;
   fit: boolean;
   onFitZoom: (zoom: number) => void;
 }
 
-export function CanvasViewport({children, overlay, zoom, fit, onFitZoom}: CanvasViewportProps) {
+export function CanvasViewport({children, zoom, fit, onFitZoom}: CanvasViewportProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({width: 0, height: 0});
 
@@ -55,7 +54,6 @@ export function CanvasViewport({children, overlay, zoom, fit, onFitZoom}: Canvas
           <div className="artboard-scale" style={{transform: `scale(${scale})`}}>
             {children}
           </div>
-          {overlay}
         </div>
       </div>
     </div>
