@@ -1,4 +1,4 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Minus, Plus} from 'lucide-react';
 import {TextProperties, type TextVariant} from './TextProperties';
 import {ImageProperties} from './ImageProperties';
@@ -45,6 +45,7 @@ export function EditableElementsStack({
   onUpdateImage,
 }: EditableElementsStackProps) {
   const cardRefs = useRef<Record<number, HTMLElement | null>>({});
+  const [imageFileName, setImageFileName] = useState('dashboard.jpg');
 
   useEffect(() => {
     const el = cardRefs.current[expandedIndex];
@@ -56,8 +57,8 @@ export function EditableElementsStack({
   const items: EditableCardDef[] = [
     {index: 5, kind: 'text', variant: 'headline', title: 'Headline', value: headline},
     {index: 4, kind: 'text', variant: 'subtitle', title: 'Subtitle', value: subtitle},
-    {index: 0, kind: 'image', title: 'Inset photo', value: insetImage},
-    {index: 2, kind: 'text', variant: 'dealer', title: 'Dealer name', value: dealerName},
+    {index: 0, kind: 'image', title: 'Image', value: insetImage},
+    {index: 2, kind: 'text', variant: 'dealer', title: 'Text', value: dealerName},
   ];
 
   return (
@@ -66,7 +67,7 @@ export function EditableElementsStack({
         const isOpen = expandedIndex === item.index;
         const hint = getActiveHint(dealerHints, hintKeyForFrame(item.index));
         const compactText =
-          item.kind === 'text' ? item.value.replace(/\s+/g, ' ').trim() || 'Empty text' : 'Vehicle photo';
+          item.kind === 'text' ? item.value.replace(/\s+/g, ' ').trim() || 'Empty text' : imageFileName;
 
         return (
           <div
@@ -132,7 +133,10 @@ export function EditableElementsStack({
                   <ImageProperties
                     image={item.value}
                     hint={hint}
-                    onUpdate={next => onUpdateImage(item.index, next)}
+                    onUpdate={(next, fileName) => {
+                      if (fileName) setImageFileName(fileName);
+                      onUpdateImage(item.index, next);
+                    }}
                   />
                 )}
               </div>

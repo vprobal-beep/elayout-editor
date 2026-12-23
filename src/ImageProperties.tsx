@@ -5,15 +5,17 @@ type ImagePropertiesProps = {
   background?: boolean;
   image: string;
   hint: string;
-  onUpdate: (nextImage: string) => void;
+  onUpdate: (nextImage: string, fileName?: string) => void;
 };
 
 export function ImageProperties({background = false, image, hint, onUpdate}: ImagePropertiesProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [draftImage, setDraftImage] = useState(image);
+  const [draftFileName, setDraftFileName] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     setDraftImage(image);
+    setDraftFileName(undefined);
   }, [image]);
 
   return (
@@ -42,10 +44,12 @@ export function ImageProperties({background = false, image, hint, onUpdate}: Ima
             onChange={event => {
               const selectedFile = event.target.files?.[0];
               if (!selectedFile) return;
+              const fileName = selectedFile.name;
               const reader = new FileReader();
               reader.onload = () => {
                 if (typeof reader.result === 'string') {
                   setDraftImage(reader.result);
+                  setDraftFileName(fileName);
                 }
               };
               reader.readAsDataURL(selectedFile);
@@ -58,7 +62,7 @@ export function ImageProperties({background = false, image, hint, onUpdate}: Ima
       <HintCard hint={hint} />
 
       {!background && (
-        <button type="button" className="customer-text-update-btn" onClick={() => onUpdate(draftImage)}>
+        <button type="button" className="customer-text-update-btn" onClick={() => onUpdate(draftImage, draftFileName)}>
           Update
         </button>
       )}
