@@ -1,6 +1,5 @@
 import {useState, useEffect, type Dispatch, type SetStateAction} from 'react';
 import {ChevronDown, ChevronRight, Eye, EyeOff, Image, Lock, Minus, MoreHorizontal, Plus, Scan, Square, Type, Unlock} from 'lucide-react';
-import {DealerHintTooltip, getActiveHint, hintKeyForFrame, type DealerHints} from './DealerHint';
 
 export type FrameItem = {name:string;visible:boolean;locked:boolean;opacity:number};
 
@@ -10,9 +9,6 @@ type Props = {
   selected:number;
   setSelected:Dispatch<SetStateAction<number>>;
   setSaved:Dispatch<SetStateAction<boolean>>;
-  dealerHints?:DealerHints;
-  onUpdateDealerHint?:(key:string,value:string)=>void;
-  dark?:boolean;
 };
 
 const groupFor=(name:string)=>{
@@ -21,8 +17,8 @@ const groupFor=(name:string)=>{
   return 'Content';
 };
 
-export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved,dealerHints,onUpdateDealerHint,dark}:Props){
-  const [expanded,setExpanded]=useState<Record<string,boolean>>({Page:true,Header:true,Content:true,Footer:false});
+export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved}:Props){
+  const [expanded,setExpanded]=useState<Record<string,boolean>>({Page:true,Header:false,Content:true,Footer:false});
   const [activeGroup,setActiveGroup]=useState('Content');
   const [groups,setGroups]=useState<string[]>(['Header','Content','Footer']);
   const [groupNames,setGroupNames]=useState<Record<string,string>>({Header:'Header',Content:'Content',Footer:'Footer'});
@@ -367,19 +363,7 @@ export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved
                 onClick={e=>e.stopPropagation()}
               />
             ):(
-              <span className="tree-name-wrap">
-                <button type="button" className="tree-name" onClick={()=>{setActiveGroup(group);setSelected(-1);toggle(group)}}>{displayName}</button>
-                {dealerHints && !expanded[group] && (() => {
-                  const count = entries.filter(({index}) => getActiveHint(dealerHints, hintKeyForFrame(index)).length > 0).length;
-                  return count > 0 ? (
-                    <DealerHintTooltip
-                      label={displayName}
-                      hint={`${count} ${count === 1 ? 'layer has' : 'layers have'} a dealer hint.`}
-                      dark={dark}
-                    />
-                  ) : null;
-                })()}
-              </span>
+              <button type="button" className="tree-name" onClick={()=>{setActiveGroup(group);setSelected(-1);toggle(group)}}>{displayName}</button>
             )}
             {controls(entries.map(({index})=>index),displayName,groupMenuId,true,canGroupForward,canGroupBackward,group,undefined,isGroupUpward)}
           </div>
@@ -407,21 +391,7 @@ export function FramesLayersTree({frames,setFrames,selected,setSelected,setSaved
                   onClick={e=>e.stopPropagation()}
                 />
               ):(
-                <span className="tree-name-wrap">
-                  <button type="button" className="tree-name" onClick={()=>{setSelected(index);setActiveGroup(group);(document.querySelector('.properties-box') as HTMLElement|null)?.scrollTo({top:0})}}>{frame.name}</button>
-                  {dealerHints && (() => {
-                    const key = hintKeyForFrame(index);
-                    return (
-                      <DealerHintTooltip
-                        label={frame.name}
-                        hint={getActiveHint(dealerHints, key)}
-                        dark={dark}
-                        onSave={onUpdateDealerHint ? next => onUpdateDealerHint(key, next) : undefined}
-                        onDelete={onUpdateDealerHint ? () => onUpdateDealerHint(key, '') : undefined}
-                      />
-                    );
-                  })()}
-                </span>
+                <button type="button" className="tree-name" onClick={()=>{setSelected(index);setActiveGroup(group);(document.querySelector('.properties-box') as HTMLElement|null)?.scrollTo({top:0})}}>{frame.name}</button>
               )}
               {controls([index],frame.name,frameMenuId,false,canFrameForward,canFrameBackward,group,index,isFrameUpward)}
             </div>;
