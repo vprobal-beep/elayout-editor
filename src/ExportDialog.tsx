@@ -17,20 +17,17 @@ import {
   Plus,
   RotateCcw,
   X,
-  Zap,
 } from 'lucide-react';
 import {
   COLOUR_STANDARDS,
   INITIAL_EDITIONS,
   estimateExportDurationSeconds,
   evaluateExportPreflight,
-  formatQuickExportSummary,
   getEditionStatus,
   getExportFormatShortName,
   getExportModalTitle,
   getExportPrimaryLabel,
   getLatestFormatSubtitle,
-  getQuickExportLabel,
   getSelectedPageCount,
   validateExportConfig,
   type ActiveExportJob,
@@ -137,22 +134,16 @@ function ExportInfoTooltip({label, text, dark}: ExportInfoTooltipProps) {
 }
 
 interface ExportMenuProps {
-  lastExport: ExportConfig | null;
   editions: EditionItem[];
-  pages: number;
   activeJob: ActiveExportJob | null;
-  onQuickExport: () => void;
   onSelectFormat: (format: Format) => void;
   onOpenHistory: () => void;
   onRetryFailedJob?: () => void;
 }
 
 export function ExportMenu({
-  lastExport,
   editions,
-  pages,
   activeJob,
-  onQuickExport,
   onSelectFormat,
   onOpenHistory,
   onRetryFailedJob,
@@ -208,28 +199,6 @@ export function ExportMenu({
                 <span>{activeJob.generatedEdition ? 'Retry download' : 'Retry export'}</span>
               </button>
             )}
-          </div>
-          <div className="export-menu-divider" role="separator" />
-        </>
-      )}
-
-      {lastExport && (
-        <>
-          <div className="export-menu-group" role="group" aria-label="Quick Export">
-            <div className="export-menu-label">Quick Export</div>
-            <button
-              type="button"
-              role="menuitem"
-              className="export-menu-quick"
-              disabled={isRunning}
-              onClick={onQuickExport}
-            >
-              <Zap className="export-menu-quick-icon" aria-hidden="true" />
-              <span className="export-menu-quick-copy">
-                <strong>{getQuickExportLabel(lastExport.format)}</strong>
-                <small>{formatQuickExportSummary(lastExport, pages)}</small>
-              </span>
-            </button>
           </div>
           <div className="export-menu-divider" role="separator" />
         </>
