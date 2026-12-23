@@ -1,6 +1,8 @@
 {
-  "name": "eLayout Editor",
+  "name": "eLayout Editor Customer",
   "description": "Professional multi-page document and layout editor with advanced typography, grid, preflight, and styling controls.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

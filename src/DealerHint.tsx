@@ -1,6 +1,6 @@
 import {useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Lightbulb, Pencil, Trash2, X} from 'lucide-react';
+import {Lightbulb, Lock, Pencil} from 'lucide-react';
 
 export type DealerHints = Record<string, string>;
 
@@ -35,8 +35,7 @@ type TooltipProps = {
 };
 
 /**
- * Field-specific Dealer Hint tooltip popover.
- * Displays guidance text with inline Edit / Delete actions when callbacks are provided.
+ * Read-only Hint tooltip popover.
  * Renders nothing if hint is empty/whitespace.
  */
 export function DealerHintTooltip({
@@ -45,17 +44,12 @@ export function DealerHintTooltip({
   dark,
   variant = 'inline',
   clickOnly = false,
-  onSave,
-  onDelete,
 }: TooltipProps) {
   const cleanHint = hint.trim();
   const [hoverOpen, setHoverOpen] = useState(false);
   const [pinnedOpen, setPinnedOpen] = useState(false);
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState('');
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
-  const editInputRef = useRef<HTMLTextAreaElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const [coords, setCoords] = useState<{top: number; left: number; placement: 'top' | 'bottom'}>({
     top: 0,
@@ -63,7 +57,7 @@ export function DealerHintTooltip({
     placement: 'top',
   });
   const tooltipId = useId();
-  const open = editing || (clickOnly ? pinnedOpen : hoverOpen || pinnedOpen);
+  const open = clickOnly ? pinnedOpen : hoverOpen || pinnedOpen;
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -75,33 +69,19 @@ export function DealerHintTooltip({
   useEffect(() => () => clearCloseTimer(), []);
 
   useEffect(() => {
-    if (editing) {
-      editInputRef.current?.focus();
-      const len = editInputRef.current?.value.length ?? 0;
-      editInputRef.current?.setSelectionRange(len, len);
-    }
-  }, [editing]);
-
-  useEffect(() => {
     if (!open) return;
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (!(target instanceof Node)) return;
       if (triggerRef.current?.contains(target)) return;
       if (popoverRef.current?.contains(target)) return;
-      setEditing(false);
       setPinnedOpen(false);
       setHoverOpen(false);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        if (editing) {
-          event.stopPropagation();
-          setEditing(false);
-        } else {
-          setPinnedOpen(false);
-          setHoverOpen(false);
-        }
+        setPinnedOpen(false);
+        setHoverOpen(false);
       }
     };
     document.addEventListener('pointerdown', handlePointerDown);
@@ -110,7 +90,7 @@ export function DealerHintTooltip({
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, editing]);
+  }, [open]);
 
   useLayoutEffect(() => {
     if (!open || !triggerRef.current) return;
@@ -119,8 +99,8 @@ export function DealerHintTooltip({
       const popover = popoverRef.current;
       if (!trigger) return;
       const rect = trigger.getBoundingClientRect();
-      const popW = popover?.offsetWidth || (editing ? 276 : 248);
-      const popH = popover?.offsetHeight || (editing ? 148 : 84);
+      const popW = popover?.offsetWidth || 248;
+      const popH = popover?.offsetHeight || 84;
       const margin = 10;
       const gap = 8;
 
@@ -142,22 +122,15 @@ export function DealerHintTooltip({
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('scroll', updatePosition, true);
     };
-  }, [open, cleanHint, editing]);
+  }, [open, cleanHint]);
 
   if (!cleanHint) return null;
-
-  const commitEdit = () => {
-    const trimmed = draft.trim();
-    if (!trimmed || !onSave) return;
-    onSave(trimmed);
-    setEditing(false);
-  };
 
   return (
     <span
       className={`dealer-hint-anchor${variant === 'art' ? ' is-art' : ''}`}
       onMouseEnter={
-        clickOnly || editing
+        clickOnly
           ? undefined
           : () => {
               clearCloseTimer();
@@ -165,7 +138,7 @@ export function DealerHintTooltip({
             }
       }
       onMouseLeave={
-        clickOnly || editing
+        clickOnly
           ? undefined
           : () => {
               clearCloseTimer();
@@ -177,23 +150,20 @@ export function DealerHintTooltip({
         ref={triggerRef}
         type="button"
         className={`dealer-hint-trigger${variant === 'art' ? ' is-art' : ''}${open ? ' is-open' : ''}`}
-        aria-label={`Dealer hint for ${label}`}
+        aria-label={`Hint for ${label}`}
         aria-expanded={open}
         aria-describedby={open ? tooltipId : undefined}
         onClick={event => {
           event.stopPropagation();
           setPinnedOpen(prev => {
             const next = !prev;
-            if (!next) {
-              setEditing(false);
-              setHoverOpen(false);
-            }
+            if (!next) setHoverOpen(false);
             return next;
           });
         }}
         onFocus={clickOnly ? undefined : () => setHoverOpen(true)}
         onBlur={
-          clickOnly || editing
+          clickOnly
             ? undefined
             : event => {
                 if (popoverRef.current?.contains(event.relatedTarget as Node | null)) return;
@@ -209,10 +179,10 @@ export function DealerHintTooltip({
             ref={popoverRef}
             id={tooltipId}
             role="tooltip"
-            className={`dealer-hint-popover placement-${coords.placement}${dark ? ' is-dark' : ''}${editing ? ' is-editing' : ''}`}
+            className={`dealer-hint-popover placement-${coords.placement}${dark ? ' is-dark' : ''}`}
             style={{top: coords.top, left: coords.left}}
             onMouseEnter={
-              clickOnly || editing
+              clickOnly
                 ? undefined
                 : () => {
                     clearCloseTimer();
@@ -220,7 +190,7 @@ export function DealerHintTooltip({
                   }
             }
             onMouseLeave={
-              clickOnly || editing
+              clickOnly
                 ? undefined
                 : () => {
                     clearCloseTimer();
@@ -232,82 +202,10 @@ export function DealerHintTooltip({
             <div className="dealer-hint-popover-head">
               <span className="dealer-hint-popover-eyebrow">
                 <Lightbulb aria-hidden="true" />
-                Dealer hint
+                Hint
               </span>
-              {!editing && (onSave || onDelete) && (
-                <div className="dealer-hint-popover-actions">
-                  {onSave && (
-                    <button
-                      type="button"
-                      className="dealer-hint-popover-icon-btn"
-                      aria-label={`Edit dealer hint for ${label}`}
-                      title="Edit hint"
-                      onClick={() => {
-                        setDraft(cleanHint);
-                        setPinnedOpen(true);
-                        setEditing(true);
-                      }}
-                    >
-                      <Pencil aria-hidden="true" />
-                    </button>
-                  )}
-                  {onDelete && (
-                    <button
-                      type="button"
-                      className="dealer-hint-popover-icon-btn is-danger"
-                      aria-label={`Delete dealer hint for ${label}`}
-                      title="Delete hint"
-                      onClick={() => {
-                        setEditing(false);
-                        setPinnedOpen(false);
-                        setHoverOpen(false);
-                        onDelete();
-                      }}
-                    >
-                      <Trash2 aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              )}
             </div>
-            {editing ? (
-              <div className="dealer-hint-popover-edit">
-                <textarea
-                  ref={editInputRef}
-                  className="dealer-hint-popover-textarea"
-                  aria-label={`Edit dealer hint for ${label}`}
-                  rows={3}
-                  value={draft}
-                  placeholder="Add guidance for this field…"
-                  onChange={event => setDraft(event.target.value)}
-                  onKeyDown={event => {
-                    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-                      event.preventDefault();
-                      commitEdit();
-                    }
-                  }}
-                />
-                <div className="dealer-hint-popover-edit-actions">
-                  <button
-                    type="button"
-                    className="dealer-hint-btn"
-                    onClick={() => setEditing(false)}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    className="dealer-hint-btn is-primary"
-                    disabled={!draft.trim()}
-                    onClick={commitEdit}
-                  >
-                    Save
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <p className="dealer-hint-popover-text">{cleanHint}</p>
-            )}
+            <p className="dealer-hint-popover-text">{cleanHint}</p>
           </div>,
           document.body,
         )}
@@ -315,20 +213,29 @@ export function DealerHintTooltip({
   );
 }
 
-type ArtworkHintItem = {
+type ArtworkPinItem = {
   index: number;
   label: string;
-  hint: string;
   topPx: number;
   leftPx: number;
 };
 
+export type LockedClickFeedback = {
+  index: number;
+  nonce: number;
+  xRatio?: number;
+  yRatio?: number;
+};
+
 type ArtworkOverlayProps = {
   frames: {name: string; visible: boolean}[];
-  dealerHints: DealerHints;
+  editableIndices?: ReadonlyArray<number>;
+  dealerHints?: DealerHints;
   dark?: boolean;
+  selectedIndex?: number;
+  lockedClick?: LockedClickFeedback | null;
   measureDeps: ReadonlyArray<unknown>;
-  onUpdateHint?: (key: string, value: string) => void;
+  onSelectFrame?: (index: number) => void;
 };
 
 const ART_FRAME_SELECTORS: Record<number, string> = {
@@ -341,18 +248,28 @@ const ART_FRAME_SELECTORS: Record<number, string> = {
   6: '.title-block',
   7: '.dealer',
   8: '.background',
+  99: '.art-sample-table',
 };
 
 /**
- * Renders fixed-size logo blue lightbulb hint buttons at the top-right corner
- * of each visible artwork frame that has an active dealer hint.
- * Rendered in the unscaled .artboard-position overlay so badge size never scales with zoom.
+ * Renders fixed-size corner indicators on the artwork canvas:
+ * - Small green edit icon on editable elements
+ * - Small red lock icon when the user attempts to click a locked element
  */
-export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUpdateHint}: ArtworkOverlayProps) {
+export function ArtworkHintOverlay({
+  frames,
+  editableIndices = [],
+  selectedIndex,
+  lockedClick = null,
+  measureDeps,
+  onSelectFrame,
+}: ArtworkOverlayProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const [items, setItems] = useState<ArtworkHintItem[]>([]);
+  const [items, setItems] = useState<ArtworkPinItem[]>([]);
+  const [lockPin, setLockPin] = useState<{topPx: number; leftPx: number; nonce: number} | null>(null);
 
   useLayoutEffect(() => {
+    const editableSet = new Set(editableIndices);
     const measure = () => {
       const overlay = overlayRef.current;
       const container = overlay?.closest('.artboard-position');
@@ -362,11 +279,10 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
       if (!overlayRect.width || !overlayRect.height) return;
 
       const edgePad = 14;
-      const next: ArtworkHintItem[] = [];
+      const next: ArtworkPinItem[] = [];
       frames.forEach((frame, index) => {
         if (!frame.visible) return;
-        const hint = getActiveHint(dealerHints, hintKeyForFrame(index));
-        if (!hint) return;
+        if (!editableSet.has(index)) return;
         const selector = ART_FRAME_SELECTORS[index];
         const target = selector ? art.querySelector(selector) : null;
         let topPx = 18;
@@ -377,11 +293,9 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
             const rawLeft = rect.right - overlayRect.left;
             const rawTop = rect.top - overlayRect.top;
             if (index === 8) {
-              // Full-bleed background frame: tuck inside the top-right corner of the artboard.
               leftPx = overlayRect.width - 18;
               topPx = 18;
             } else {
-              // Clamp gently inside the artboard bounds so edge-hugging frames remain unclipped.
               leftPx = Math.max(edgePad, Math.min(overlayRect.width - edgePad, rawLeft));
               topPx = Math.max(edgePad, Math.min(overlayRect.height - edgePad, rawTop));
             }
@@ -390,12 +304,52 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
         next.push({
           index,
           label: frame.name,
-          hint,
           topPx,
           leftPx,
         });
       });
       setItems(next);
+
+      if (lockedClick !== null) {
+        const selector = ART_FRAME_SELECTORS[lockedClick.index];
+        const target = selector ? art.querySelector(selector) : null;
+        if (
+          lockedClick.index === 8 &&
+          typeof lockedClick.xRatio === 'number' &&
+          typeof lockedClick.yRatio === 'number'
+        ) {
+          const leftPx = Math.max(
+            edgePad,
+            Math.min(overlayRect.width - edgePad, lockedClick.xRatio * overlayRect.width),
+          );
+          const topPx = Math.max(
+            edgePad,
+            Math.min(overlayRect.height - edgePad, lockedClick.yRatio * overlayRect.height),
+          );
+          setLockPin({topPx, leftPx, nonce: lockedClick.nonce});
+        } else if (lockedClick.index === 8) {
+          setLockPin({topPx: 18, leftPx: overlayRect.width - 18, nonce: lockedClick.nonce});
+        } else if (target) {
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const leftPx = Math.max(
+              edgePad,
+              Math.min(overlayRect.width - edgePad, rect.right - overlayRect.left),
+            );
+            const topPx = Math.max(
+              edgePad,
+              Math.min(overlayRect.height - edgePad, rect.top - overlayRect.top),
+            );
+            setLockPin({topPx, leftPx, nonce: lockedClick.nonce});
+          } else {
+            setLockPin(null);
+          }
+        } else {
+          setLockPin(null);
+        }
+      } else {
+        setLockPin(null);
+      }
     };
 
     measure();
@@ -409,85 +363,69 @@ export function ArtworkHintOverlay({frames, dealerHints, dark, measureDeps, onUp
       window.removeEventListener('resize', measure);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [frames, dealerHints, ...measureDeps]);
+  }, [frames, lockedClick, ...measureDeps]);
 
   return (
-    <div ref={overlayRef} className="art-hint-overlay" aria-label="Artwork dealer hints">
-      {items.map(item => {
-        const key = hintKeyForFrame(item.index);
-        return (
-          <div
-            key={item.index}
-            className="art-hint-pin"
-            style={{top: `${item.topPx}px`, left: `${item.leftPx}px`}}
-            onClick={event => event.stopPropagation()}
+    <div ref={overlayRef} className="art-hint-overlay" aria-label="Artwork indicators">
+      {items.map(item => (
+        <div
+          key={item.index}
+          className="art-hint-pin"
+          style={{top: `${item.topPx}px`, left: `${item.leftPx}px`}}
+          onClick={event => event.stopPropagation()}
+        >
+          <button
+            type="button"
+            className={`art-editable-badge${selectedIndex === item.index ? ' is-selected' : ''}`}
+            title={`Editable: ${item.label}`}
+            aria-label={`Edit ${item.label}`}
+            onClick={event => {
+              event.stopPropagation();
+              onSelectFrame?.(item.index);
+            }}
           >
-            <DealerHintTooltip
-              label={item.label}
-              hint={item.hint}
-              dark={dark}
-              variant="art"
-              clickOnly
-              onSave={onUpdateHint ? next => onUpdateHint(key, next) : undefined}
-              onDelete={onUpdateHint ? () => onUpdateHint(key, '') : undefined}
-            />
-          </div>
-        );
-      })}
+            <Pencil aria-hidden="true" />
+          </button>
+        </div>
+      ))}
+      {lockPin && (
+        <div
+          key={lockPin.nonce}
+          className="art-lock-pin"
+          style={{top: `${lockPin.topPx}px`, left: `${lockPin.leftPx}px`}}
+          aria-hidden="true"
+        >
+          <span className="art-lock-badge is-red">
+            <Lock />
+          </span>
+        </div>
+      )}
     </div>
   );
 }
 
-type EditorProps = {
-  fieldLabel: string;
-  value: string;
-  onChange: (next: string) => void;
+type HintCardProps = {
+  hint: string;
+  showEmpty?: boolean;
 };
 
 /**
- * Hint authoring card rendered in the right-hand inspector whenever a layer is selected.
- * Shows neutral grey "Add Hint" when empty and logo blue highlighted "Dealer hint" when active.
- * Editing and deleting are also available directly inside the hint tooltip popover.
+ * Read-only Hint card rendered in the right-hand inspector.
  */
-export function DealerHintEditor({fieldLabel, value, onChange}: EditorProps) {
-  const inputId = useId();
-  const isActive = value.trim().length > 0;
+export function HintCard({hint, showEmpty = false}: HintCardProps) {
+  const cleanHint = hint.trim();
+  const hasHint = cleanHint.length > 0;
+  if (!hasHint && !showEmpty) return null;
 
   return (
-    <div
-      className={`dealer-hint-editor${isActive ? ' is-active' : ''}`}
-      role="region"
-      aria-label={`Dealer hint for ${fieldLabel}`}
-    >
-      <div className="dealer-hint-editor-head">
-        <label htmlFor={inputId} className="dealer-hint-editor-label">
-          <Lightbulb className="dealer-hint-title-icon" aria-hidden="true" />
-          {isActive ? 'Dealer hint' : 'Add Hint'}
-          {isActive && <span className="dealer-hint-status-dot" aria-label="Hint active" title="Hint active" />}
-        </label>
-        <div className="dealer-hint-editor-actions">
-          {isActive && <span className="dealer-hint-active-text">Active</span>}
-          {value.length > 0 && (
-            <button
-              type="button"
-              className="dealer-hint-clear-btn"
-              aria-label={`Clear dealer hint for ${fieldLabel}`}
-              onClick={() => onChange('')}
-            >
-              <X aria-hidden="true" />
-              Clear
-            </button>
-          )}
-        </div>
+    <div className={`customer-dealer-hint${hasHint ? ' is-active' : ''}`} role="note" aria-label="Hint">
+      <div className="customer-dealer-hint-head">
+        <Lightbulb aria-hidden="true" />
+        <span>Hint</span>
       </div>
-      <textarea
-        id={inputId}
-        className="dealer-hint-textarea"
-        rows={3}
-        value={value}
-        placeholder="Add guidance for this field…"
-        onChange={event => onChange(event.target.value)}
-      />
+      <p className={hasHint ? 'customer-dealer-hint-body' : 'customer-dealer-hint-empty'}>
+        {hasHint ? cleanHint : 'No hint for this field.'}
+      </p>
     </div>
   );
 }
